@@ -15,6 +15,7 @@ from contextlib import redirect_stdout, redirect_stderr
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
 import inspect_commit as ic
+import commit_evidence as ce
 
 # Well-formed and 40 characters, which is the point: `git rev-parse` echoes such
 # a string back unchanged whether or not the object is there, so a check that
@@ -42,7 +43,7 @@ class MissingRevisionTest(unittest.TestCase):
         self._clone = ic.clone
         ic.clone = lambda ds: self.tmp
         # analyze_commit() clones through _clone, which raises rather than exits.
-        _clone = mock.patch.object(ic, "_clone", lambda ds, note: self.tmp)
+        _clone = mock.patch.object(ce, "_clone", lambda ds, note: self.tmp)
         _clone.start()
         self.addCleanup(_clone.stop)
         self.addCleanup(shutil.rmtree, self.tmp, True)

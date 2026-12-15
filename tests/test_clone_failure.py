@@ -12,6 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
 import inspect_commit as ic
+import commit_evidence as ce
 
 import requests
 
@@ -184,7 +185,7 @@ class TestCloneFailureMessage(unittest.TestCase):
 class TestClone(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
-        cache = mock.patch.object(ic, "CACHE", self.tmp)
+        cache = mock.patch.object(ce, "CACHE", self.tmp)
         cache.start()
         self.addCleanup(cache.stop)
         self.addCleanup(shutil.rmtree, self.tmp, True)

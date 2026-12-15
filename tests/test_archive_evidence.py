@@ -13,6 +13,7 @@ from contextlib import redirect_stdout, redirect_stderr
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
 import archive_evidence as ae
 import inspect_commit as ic
+import commit_evidence as ce
 
 DS = "someone/a-dataset"
 ABSENT = "545b0ea518" + "0" * 30
@@ -121,7 +122,7 @@ class FailureAndEmptyDoNotLookAlike(unittest.TestCase):
         self._clone = ic.clone
         ic.clone = lambda ds: self.tmp
         # analyze_commit() clones through _clone, which raises rather than exits.
-        _clone = mock.patch.object(ic, "_clone", lambda ds, note: self.tmp)
+        _clone = mock.patch.object(ce, "_clone", lambda ds, note: self.tmp)
         _clone.start()
         self.addCleanup(_clone.stop)
         self.addCleanup(shutil.rmtree, self.tmp, True)
@@ -185,7 +186,7 @@ class ArchiveDatasetFlow(unittest.TestCase):
         ic.repo_status = lambda ds: REACHABLE
         ic.clone = lambda ds: self.tmp
         # analyze_commit() clones through _clone, which raises rather than exits.
-        _clone = mock.patch.object(ic, "_clone", lambda ds, note: self.tmp)
+        _clone = mock.patch.object(ce, "_clone", lambda ds, note: self.tmp)
         _clone.start()
         self.addCleanup(_clone.stop)
         ae.run_inspect = lambda ds, sha: (ae.ARCHIVED, "# a report\n")
