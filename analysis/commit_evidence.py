@@ -675,9 +675,12 @@ class FileChange:
         self.before = None    # Header at the parent
         self.after = None     # Header at the commit
 
+    # None, not False, when the headers were not both read: "unchanged" is a
+    # finding, and a file never compared has none (#11).
     @property
     def delimiter_changed(self):
-        return self.outcome == "compared" and self.before.delim != self.after.delim
+        if self.outcome != "compared": return None
+        return self.before.delim != self.after.delim
 
     @property
     def columns_removed(self):

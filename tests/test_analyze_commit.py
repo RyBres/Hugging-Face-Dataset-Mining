@@ -102,6 +102,7 @@ class AnalyzeCommitTest(unittest.TestCase):
             self.assertEqual(f.outcome, "skipped")
             self.assertIn("#43", f.skip_reason)
             self.assertIsNone(f.before)
+            self.assertIsNone(f.delimiter_changed)
 
     def test_lfs_file_without_download_is_unread_not_unchanged(self):
         self.commit({"data.csv": POINTER.format(oid="aa", size=10)})
@@ -111,6 +112,7 @@ class AnalyzeCommitTest(unittest.TestCase):
         self.assertEqual(f.outcome, "unread")
         self.assertEqual(f.unread.kind, "no_download")
         self.assertIsNone(f.columns_added)  # no delta claimed when none was read
+        self.assertIsNone(f.delimiter_changed)
 
     def test_parent_side_unread_is_recorded(self):
         """The commit side read, the parent side did not: no delta is invented."""
@@ -121,6 +123,7 @@ class AnalyzeCommitTest(unittest.TestCase):
         self.assertEqual(f.unread.kind, "no_download")
         self.assertEqual(f.after.columns, ["a", "b"])
         self.assertIsNone(f.columns_removed)
+        self.assertIsNone(f.delimiter_changed)
 
     def test_added_and_deleted_files_carry_their_ops(self):
         self.commit({"old.csv": POINTER.format(oid="aa", size=1)})
@@ -128,6 +131,7 @@ class AnalyzeCommitTest(unittest.TestCase):
         a = self.analyze(sha)
         ops = {f.path: (f.status, f.outcome) for f in a.files}
         self.assertEqual(ops, {"new.csv": ("A", None), "old.csv": ("D", None)})
+        self.assertEqual([f.delimiter_changed for f in a.files], [None, None])
         # A delete leaves no blob at the commit, so LFS is read off the parent.
         self.assertTrue(self.file(a, "old.csv").lfs)
         self.assertFalse(self.file(a, "new.csv").lfs)
