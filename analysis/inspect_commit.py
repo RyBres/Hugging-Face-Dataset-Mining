@@ -45,7 +45,30 @@ CSV = os.path.join(os.path.dirname(__file__), "..", *CANDIDATES.split("/"))
 def run(*a):
     return subprocess.run(a, capture_output=True, text=True, errors="replace")
 
-def clone(ds):
+class AnalysisFailed(Exception):
+    """Nothing about the commit could be analyzed; `message` says why.
+
+    Raised by analyze_commit() rather than exiting, so a caller working through
+    many commits can record the reason for one and go on to the next. `message`
+    is the same rater-facing text inspect() exits with, and `notes` holds any
+    provenance noted before the failure (a rename, say).
+    """
+    def __init__(self, message, notes=()):
+        super().__init__(message)
+        self.message = message
+        self.notes = list(notes)
+
+class CloneFailed(AnalysisFailed):
+    """The dataset could not be cloned; `status` is the Hub probe, if one ran."""
+    def __init__(self, message, status=None, notes=()):
+        super().__init__(message, notes)
+        self.status = status
+
+class CommitNotFound(AnalysisFailed):
+    """The repository does not hold the commit (#71)."""
+
+def _clone(ds, note):
+    """Path to a local clone of ds, or CloneFailed. Provenance goes to `note`."""
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, ds.replace("/", "__"))
     if os.path.isdir(os.path.join(path, ".git")):
@@ -56,21 +79,31 @@ def clone(ds):
     # tool (#63). One small request ahead of a clone that moves megabytes.
     status = repo_status(ds)
     if status.kind in (GONE, RESTRICTED):
-        sys.exit(clone_failure(ds, status))
+        raise CloneFailed(clone_failure(ds, status), status)
     if status.kind == MOVED:
         # git follows the redirect on its own, so this is provenance rather than
         # an error: the ID recorded in the corpus and the repo actually read here
-        # are no longer the same name.
+        # are no longer the same name. Noted before the clone runs, so that git's
+        # own output on a failure follows it rather than preceding it.
         where = f" to {status.moved_to}" if status.moved_to else ""
-        print(f"[note] {ds} was renamed on the Hub{where}; git follows the "
-              f"redirect, so the corpus names one repo and this reads another",
-              file=sys.stderr)
+        note(f"[note] {ds} was renamed on the Hub{where}; git follows the "
+             f"redirect, so the corpus names one repo and this reads another")
 
     env = {**os.environ, "GIT_LFS_SKIP_SMUDGE": "1", "GIT_TERMINAL_PROMPT": "0"}
     if subprocess.run(["git","clone","--quiet",
                        f"https://huggingface.co/datasets/{ds}",path], env=env).returncode:
-        sys.exit(clone_failure(ds, status))
+        raise CloneFailed(clone_failure(ds, status), status)
     return path
+
+def _to_stderr(line):
+    print(line, file=sys.stderr)
+
+def clone(ds):
+    """Path to a local clone of ds; exits with the reason when there is none."""
+    try:
+        return _clone(ds, _to_stderr)
+    except CloneFailed as e:
+        sys.exit(e.message)
 
 def show(repo,*a): return run("git","-C",repo,*a).stdout
 
@@ -755,36 +788,49 @@ class FileChange:
 
 class CommitAnalysis:
     """What analyze_commit established about one commit, with nothing printed."""
-    __slots__ = ("dataset", "sha", "parent", "message", "files", "repo")
+    __slots__ = ("dataset", "sha", "parent", "message", "files", "repo", "notes")
 
-    def __init__(self, dataset, sha, parent, message, files, repo):
+    def __init__(self, dataset, sha, parent, message, files, repo, notes=()):
         self.dataset = dataset
         self.sha = sha
         self.parent = parent
         self.message = message
         self.files = files
         self.repo = repo
+        self.notes = list(notes)  # provenance, such as a rename on the Hub
 
     @property
     def skipped(self):
         """Modified files the tool declined to open, in name-status order."""
         return [f for f in self.files if f.outcome == "skipped"]
 
-def analyze_commit(ds, sha, download):
+def analyze_commit(ds, sha, download, note=None):
     """Analyze one commit into a CommitAnalysis, for the classifier (#11).
 
     Prints nothing about the commit: every finding, a failed read included, is
     recorded on the result, so inspect() can report it in place and a caller
-    that wants data rather than text gets each disposition as a value. Exits,
-    as inspect() always has, when the dataset cannot be cloned or the commit is
-    not in it (#71), since there is then no commit to describe.
+    that wants data rather than text gets each disposition as a value. When
+    there is no commit to describe, raises an AnalysisFailed: CloneFailed when
+    the dataset cannot be cloned, CommitNotFound when the commit is not in it
+    (#71). Provenance noted on the way, such as a rename on the Hub, is kept on
+    the result's or the exception's `notes`, and also passed to `note` at the
+    moment it is found, if a callable is given.
     """
-    repo = clone(ds)
+    notes = []
+    def record(line):
+        notes.append(line)
+        if note:
+            note(line)
+    try:
+        repo = _clone(ds, record)
+    except CloneFailed as e:
+        e.notes = notes
+        raise
     # Resolved before anything is read: every git call below fails quietly on a
     # revision the repo does not hold, and the empty result is indistinguishable
     # from a commit that changed nothing (#71).
     if resolve_commit(repo, sha) is None:
-        sys.exit(missing_commit(ds, sha))
+        raise CommitNotFound(missing_commit(ds, sha), notes)
     message = show(repo,"log","-1","--pretty=%s",sha).strip()
     parent = show(repo,"rev-parse",f"{sha}^").strip()
     ns = show(repo,"show","--name-status","--find-renames","--pretty=format:",sha).strip()
@@ -823,10 +869,13 @@ def analyze_commit(ds, sha, download):
         else:
             f.outcome, f.unread = "parent_unread", pc
 
-    return CommitAnalysis(ds, sha, parent, message, files, repo)
+    return CommitAnalysis(ds, sha, parent, message, files, repo, notes)
 
 def inspect(ds, sha, download, show_rows):
-    a = analyze_commit(ds, sha, download)
+    try:
+        a = analyze_commit(ds, sha, download, note=_to_stderr)
+    except AnalysisFailed as e:
+        sys.exit(e.message)
     print(f"# {ds} @ {sha[:10]}")
     print("message:", a.message, "\n")
     print("file changes:")

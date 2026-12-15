@@ -10,6 +10,7 @@ question under test is what git says about a revision, and mocking that away
 would test the mock.
 """
 import io, os, shutil, subprocess, sys, tempfile, unittest
+from unittest import mock
 from contextlib import redirect_stdout, redirect_stderr
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
@@ -40,6 +41,10 @@ class MissingRevisionTest(unittest.TestCase):
         git(self.tmp, "config", "user.name", "t")
         self._clone = ic.clone
         ic.clone = lambda ds: self.tmp
+        # analyze_commit() clones through _clone, which raises rather than exits.
+        _clone = mock.patch.object(ic, "_clone", lambda ds, note: self.tmp)
+        _clone.start()
+        self.addCleanup(_clone.stop)
         self.addCleanup(shutil.rmtree, self.tmp, True)
 
     def tearDown(self):

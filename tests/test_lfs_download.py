@@ -106,6 +106,10 @@ class LfsDownloadTest(unittest.TestCase):
         git(self.tmp, "config", "user.name", "t")
         self._clone = ic.clone
         ic.clone = lambda ds: self.tmp
+        # analyze_commit() clones through _clone, which raises rather than exits.
+        _clone = mock.patch.object(ic, "_clone", lambda ds, note: self.tmp)
+        _clone.start()
+        self.addCleanup(_clone.stop)
         # Retries back off with time.sleep; no test should wait on a real clock.
         sleep = mock.patch.object(ic.time, "sleep")
         sleep.start()
