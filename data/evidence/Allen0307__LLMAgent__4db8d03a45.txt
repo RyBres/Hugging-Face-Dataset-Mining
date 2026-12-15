@@ -1,0 +1,13 @@
+dataset:    Allen0307/LLMAgent
+commit:     4db8d03a45cb319d1e4608d002ce296c684fb2c0
+type:       cleaning
+message:    Delete clean_data_0.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:14Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# Allen0307/LLMAgent @ 4db8d03a45
+message: Delete clean_data_0.csv 
+
+file changes:
+D	clean_data_0.csv

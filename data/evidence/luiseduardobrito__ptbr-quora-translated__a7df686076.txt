@@ -1,0 +1,18 @@
+dataset:    luiseduardobrito/ptbr-quora-translated
+commit:     a7df686076155d4961bfcb429509a53459627e49
+type:       deduplication
+message:    Upload quora_duplicate_questions_translated.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:46:54Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# luiseduardobrito/ptbr-quora-translated @ a7df686076
+message: Upload quora_duplicate_questions_translated.csv 
+
+file changes:
+M	.gitattributes
+A	quora_duplicate_questions_translated.csv   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

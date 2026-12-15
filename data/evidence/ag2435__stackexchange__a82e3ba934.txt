@@ -1,0 +1,21 @@
+dataset:    ag2435/stackexchange
+commit:     a82e3ba9344269a694e116bb6f1f86dc41f46d1e
+type:       cleaning
+message:    added cleaned dataset
+status:     archived
+hub:        moved (HTTP 307)
+renamed_to: albertgong1/stackexchange
+generated:  2026-08-01T03:47:02Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# ag2435/stackexchange @ a82e3ba934
+message: added cleaned dataset 
+
+file changes:
+M	README.md
+M	so_bigquery.ipynb
+A	stackoverflow/train_clean.csv   [stored in Git LFS]
+
+not analyzed:
+  README.md   [format this tool does not read, see #43]
+  so_bigquery.ipynb   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

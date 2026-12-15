@@ -1,0 +1,13 @@
+dataset:    Anupam007/diabetic-food-analyzer
+commit:     54649ef37f41303dfc9653211123768f41a91144
+type:       cleaning
+message:    Upload cleaned_data - cleaned_data (1).csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:26Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# Anupam007/diabetic-food-analyzer @ 54649ef37f
+message: Upload cleaned_data - cleaned_data (1).csv 
+
+file changes:
+A	cleaned_data - cleaned_data (1).csv

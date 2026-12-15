@@ -1,0 +1,18 @@
+dataset:    SanatRao/cleaned_scaled_fire_data.csv
+commit:     ef93461c9e0c5229f96e8c4180d34b998f728bd1
+type:       cleaning
+message:    Upload cleaned_fire_data.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:57Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# SanatRao/cleaned_scaled_fire_data.csv @ ef93461c9e
+message: Upload cleaned_fire_data.csv 
+
+file changes:
+M	.gitattributes
+A	cleaned_fire_data.csv   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

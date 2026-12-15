@@ -1,0 +1,17 @@
+dataset:    NLPLabNTUST/Merged-CWA
+commit:     cd156417ca92c3c8d973200fb7cc297c2d4b4edc
+type:       merge
+message:    Upload merge2011_2014.tar.gz
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:03Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# NLPLabNTUST/Merged-CWA @ cd156417ca
+message: Upload merge2011_2014.tar.gz 
+
+file changes:
+M	merge2011_2014.tar.gz   [stored in Git LFS]
+
+not analyzed:
+  merge2011_2014.tar.gz   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

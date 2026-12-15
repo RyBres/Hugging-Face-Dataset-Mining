@@ -1,0 +1,17 @@
+dataset:    deutsche-telekom/ger-backtrans-paraphrase
+commit:     5ca6d476f28923c99bd749081e55dbab6a72e690
+type:       column/field add-remove
+message:    add columns description
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:46:50Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# deutsche-telekom/ger-backtrans-paraphrase @ 5ca6d476f2
+message: add columns description 
+
+file changes:
+M	README.md
+
+not analyzed:
+  README.md   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

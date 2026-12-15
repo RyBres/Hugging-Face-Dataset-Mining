@@ -1,0 +1,63 @@
+dataset:    profoz/people
+commit:     0d8769d599e21afe6b3ac13cb95bba0e406fbaef
+type:       cleaning
+message:    Upload cleaned_people.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:00Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# profoz/people @ 0d8769d599
+message: Upload cleaned_people.csv 
+
+file changes:
+M	cleaned_people.csv   [stored in Git LFS]
+
+[cleaned_people.csv] delimiter ',' at both revisions
+  column change:
+    removed: ['']
+    added:   ['birth_max', 'birth_min', 'death_max', 'death_min']
+  payload size 46,024,298 -> 124,609,137 bytes (+78,584,839): the data did change
+  first 20 lines at each revision (head sample, not a diff of the whole file):
+  --- cleaned_people.csv@45e1ff6d17
+  +++ cleaned_people.csv@0d8769d599
+  @@ -1,20 +1,20 @@
+  -,name,birth,death,wiki_readers_2015_2018
+  -0,Claus_Hammel,1932.0,1990.0,1669
+  -1,Karel_MatÄj_Äapek-Chod,1860.0,1927.0,25008
+  -4,Wiltraut_Rupp-von_BrÃ¼nneck,1912.0,1977.0,2955
+  -5,Gillett_Griffin,1928.0,2016.0,870
+  -6,Joseph_Dienger,1818.0,1894.0,595
+  -7,Sylvia_Bayr-Klimpfinger,1907.0,1980.0,1856
+  -8,Eugen_Brammertz,1915.0,1987.0,6780
+  -9,Franz_Zimmermann_(Philologe),1891.0,1962.0,1134
+  -10,Tadeusz_Borowski,1922.0,1951.0,341110
+  -12,Joseph_C._O'Mahoney,1884.0,1962.0,15428
+  -15,Myron_V._George,1900.0,1972.0,2585
+  -17,Otto_Arndt_Liebisch,1935.0,2009.0,923
+  -18,Frank_P._Coburn,1858.0,1932.0,2434
+  -20,Meade_Alcorn,1907.0,1992.0,23069
+  -25,Thilo_Koch,1920.0,2006.0,15719
+  -28,Hans_ElsÃ¤sser,1929.0,2003.0,3076
+  -29,Gottfried_von_Spitzenberg,1132.0,1190.0,3711
+  -32,Robert_Mallet-Stevens,1886.0,1945.0,160640
+  -36,Elisabeth_Lange,1900.0,1944.0,3138
+  +name,birth,death,wiki_readers_2015_2018,birth_min,birth_max,death_min,death_max
+  +Claus_Hammel,1932.0,1990.0,1669,1932.0,1932.0,1990.0,1990.0
+  +Karel_MatÄj_Äapek-Chod,1860.0,1927.0,25008,1860.0,1860.0,1927.0,1927.0
+  +Florian_Eichinger,1971.0,,27285,1971.0,1971.0,,
+  +Florian_Jahr,1983.0,,37331,1983.0,1983.0,,
+  +Wiltraut_Rupp-von_BrÃ¼nneck,1912.0,1977.0,2955,1912.0,1912.0,1977.0,1977.0
+  +Gillett_Griffin,1928.0,2016.0,870,1928.0,1928.0,2016.0,2016.0
+  +Joseph_Dienger,1818.0,1894.0,595,1818.0,1818.0,1894.0,1894.0
+  +Sylvia_Bayr-Klimpfinger,1907.0,1980.0,1856,1907.0,1907.0,1980.0,1980.0
+  +Eugen_Brammertz,1915.0,1987.0,6780,1915.0,1915.0,1987.0,1987.0
+  +Franz_Zimmermann_(Philologe),1891.0,1962.0,1134,1891.0,1891.0,1962.0,1962.0
+  +Tadeusz_Borowski,1922.0,1951.0,341110,1922.0,1922.0,1951.0,1951.0
+  +Mayk_Bullerjahn,1963.0,,2341,1963.0,1963.0,,
+  +Joseph_C._O'Mahoney,1884.0,1962.0,15428,1884.0,1884.0,1962.0,1962.0
+  +Vasily_Nebenzya,1962.0,,243118,1962.0,1962.0,,
+  +Valentyn_Symonenko,1940.0,,34731,1940.0,1940.0,,
+  +Myron_V._George,1900.0,1972.0,2585,1900.0,1900.0,1972.0,1972.0
+  +Richard_Ellerkmann,1928.0,,1905,1928.0,1928.0,,
+  +Otto_Arndt_Liebisch,1935.0,2009.0,923,1935.0,1935.0,2009.0,2009.0
+  +Frank_P._Coburn,1858.0,1932.0,2434,1858.0,1858.0,1932.0,1932.0

@@ -1,0 +1,15 @@
+dataset:    abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k
+commit:     81aa3532aa03f95431016f996efb0d3e55e6c6c7
+type:       rename/split-standardization
+message:    Add train/dev/test split
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:10Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# abullard1/steam-reviews-constructiveness-binary-label-annotations-1.5k @ 81aa3532aa
+message: Add train/dev/test split 
+
+file changes:
+A	dev.csv
+A	test.csv
+A	train.csv

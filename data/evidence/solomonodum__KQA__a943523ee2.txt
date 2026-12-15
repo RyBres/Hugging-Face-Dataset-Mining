@@ -1,0 +1,13 @@
+dataset:    solomonodum/KQA
+commit:     a943523ee26ec682e2aa0e2ec0e494cced7cfb0a
+type:       deduplication
+message:    Upload KQA_deduped.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:11Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# solomonodum/KQA @ a943523ee2
+message: Upload KQA_deduped.csv 
+
+file changes:
+A	KQA_deduped.csv

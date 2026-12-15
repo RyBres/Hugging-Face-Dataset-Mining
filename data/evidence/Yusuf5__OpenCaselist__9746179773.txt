@@ -1,0 +1,19 @@
+dataset:    Yusuf5/OpenCaselist
+commit:     9746179773aec277bc2271e4065dfe1ca9320f8a
+type:       column/field add-remove
+message:    Add column names
+status:     commit-unreachable
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:46:52Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+NOTHING WAS ANALYZED: commit 9746179773aec277bc2271e4065dfe1ca9320f8a cannot be read from Yusuf5/OpenCaselist any more.
+
+This is a revision no repository will produce, not a commit that
+changed no files. Two checks, because a stale local clone is not the
+same thing as a deleted commit:
+  1. local full clone: `git rev-parse 9746179773^{commit}` finds no commit
+     `git fetch origin` completed; commit still absent
+     `git fetch origin 9746179773` failed (fatal: remote error: upload-pack: not our ref 9746179773aec277bc2271e4065dfe1ca9320f8a); commit still absent
+  2. Hub tree endpoint at this revision: HTTP 404
+
+The repository itself still answers on the Hub (HTTP 200) and still serves a history; that history no longer contains this commit. Upstream history was rewritten after mining.

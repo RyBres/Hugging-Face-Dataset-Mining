@@ -1,0 +1,17 @@
+dataset:    copenlu/llm-pct-tropes
+commit:     2d0af7b1f67c9d04bcd9dd8126ff1614dc93654c
+type:       column/field add-remove
+message:    Added some dataset description columns
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:07Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# copenlu/llm-pct-tropes @ 2d0af7b1f6
+message: Added some dataset description columns 
+
+file changes:
+M	README.md
+
+not analyzed:
+  README.md   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

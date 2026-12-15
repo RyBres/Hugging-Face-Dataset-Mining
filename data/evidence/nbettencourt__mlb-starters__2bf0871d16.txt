@@ -1,0 +1,18 @@
+dataset:    nbettencourt/mlb-starters
+commit:     2bf0871d1604baee41d0e95130bf7391ec65981e
+type:       column/field add-remove
+message:    Upload combined_starters_all_columns_2023_2024.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:51Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# nbettencourt/mlb-starters @ 2bf0871d16
+message: Upload combined_starters_all_columns_2023_2024.csv 
+
+file changes:
+M	.gitattributes
+A	combined_starters_all_columns_2023_2024.csv   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

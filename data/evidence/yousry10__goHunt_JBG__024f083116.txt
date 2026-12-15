@@ -1,0 +1,13 @@
+dataset:    yousry10/goHunt_JBG
+commit:     024f0831168d27c3d1dee265fdee362dbe2362ff
+type:       merge
+message:    Delete merged_shuffled_Safe_Unsafe.xlsx
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:48Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# yousry10/goHunt_JBG @ 024f083116
+message: Delete merged_shuffled_Safe_Unsafe.xlsx 
+
+file changes:
+D	merged_shuffled_Safe_Unsafe.xlsx   [stored in Git LFS]

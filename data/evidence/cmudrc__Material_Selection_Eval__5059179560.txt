@@ -1,0 +1,13 @@
+dataset:    cmudrc/Material_Selection_Eval
+commit:     505917956022c09aad4b676f5567a820ccbbfc0c
+type:       cleaning
+message:    Rename 03142024_Update_CleanResponses.csv to CleanResponses.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:06Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# cmudrc/Material_Selection_Eval @ 5059179560
+message: Rename 03142024_Update_CleanResponses.csv to CleanResponses.csv 
+
+file changes:
+R100	03142024_Update_CleanResponses.csv	CleanResponses.csv

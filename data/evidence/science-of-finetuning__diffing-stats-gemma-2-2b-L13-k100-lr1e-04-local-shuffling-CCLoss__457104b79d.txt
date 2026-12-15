@@ -1,0 +1,18 @@
+dataset:    science-of-finetuning/diffing-stats-gemma-2-2b-L13-k100-lr1e-04-local-shuffling-CCLoss
+commit:     457104b79dc236ff39f4787953ea6c2f59869fef
+type:       column/field add-remove
+message:    Added betas columns to df
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:23Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# science-of-finetuning/diffing-stats-gemma-2-2b-L13-k100-lr1e-04-local-shuffling-CCLoss @ 457104b79d
+message: Added betas columns to df 
+
+file changes:
+M	feature_df.csv   [stored in Git LFS]
+
+[feature_df.csv] delimiter ',' at both revisions
+  no column-set change (values may still differ)
+  payload size 41,493,660 -> 41,493,519 bytes (-141): the data did change
+  first 20 lines identical at both revisions; whatever changed is further into the file than this sample reaches

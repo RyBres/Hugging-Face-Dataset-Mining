@@ -1,0 +1,13 @@
+dataset:    hanR07/safe_packets
+commit:     ad7067d7ef582badb445c5e8af2b9dc75b0ecaa1
+type:       normalize/standardize/encode
+message:    Delete packet_normal_3.csv (#10)
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:21Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# hanR07/safe_packets @ ad7067d7ef
+message: Delete packet_normal_3.csv (#10) 
+
+file changes:
+D	packet_normal_3.csv

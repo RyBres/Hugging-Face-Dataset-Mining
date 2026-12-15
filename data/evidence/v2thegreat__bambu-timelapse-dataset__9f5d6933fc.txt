@@ -1,0 +1,65 @@
+dataset:    v2thegreat/bambu-timelapse-dataset
+commit:     9f5d6933fce90b8284ab8daa0a43aa377cadbb6a
+type:       restructure/reorg/consolidate
+message:    Refactor metadata structure in README and CSV files for consistency
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:17Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# v2thegreat/bambu-timelapse-dataset @ 9f5d6933fc
+message: Refactor metadata structure in README and CSV files for consistency 
+
+file changes:
+M	README.md
+M	metadata/thumbnails_metadata.csv
+M	metadata/timelapses_metadata.csv
+M	metadata/video_metadata.csv
+
+[metadata/thumbnails_metadata.csv] delimiter ',' at both revisions
+  column change:
+    removed: ['thumbnails']
+    added:   ['file_name']
+  diff --git a/metadata/thumbnails_metadata.csv b/metadata/thumbnails_metadata.csv
+  index c8d9368..c9faa06 100644
+  --- a/metadata/thumbnails_metadata.csv
+  +++ b/metadata/thumbnails_metadata.csv
+  @@ -1,4 +1,4 @@
+  -user,duration,extension,num_frames,thumbnails
+  +user,duration,extension,num_frames,file_name
+   Borillion,0.04,.jpg,1,originals/thumbnails/Borillion/video_2023-12-25_01-06-06.jpg
+   Borillion,0.04,.jpg,1,originals/thumbnails/Borillion/video_2025-01-12_22-26-59.jpg
+   Borillion,0.04,.jpg,1,originals/thumbnails/Borillion/video_2023-09-29_17-54-30.jpg
+
+[metadata/timelapses_metadata.csv] delimiter ',' at both revisions
+  column change:
+    removed: ['timelapses']
+    added:   ['file_name']
+  diff --git a/metadata/timelapses_metadata.csv b/metadata/timelapses_metadata.csv
+  index aaa5e6b..fe30358 100644
+  --- a/metadata/timelapses_metadata.csv
+  +++ b/metadata/timelapses_metadata.csv
+  @@ -1,4 +1,4 @@
+  -user,duration,extension,num_frames,timelapses
+  +user,duration,extension,num_frames,file_name
+   Similar-Ad-1223,5.541588888888889,.mp4,134,originals/timelapses/Similar-Ad-1223/video_2024-09-03_05-55-45.mp4
+   Similar-Ad-1223,30.332855555555554,.mp4,729,originals/timelapses/Similar-Ad-1223/video_2024-08-23_22-55-39.mp4
+   Similar-Ad-1223,5.541588888888889,.mp4,134,originals/timelapses/Similar-Ad-1223/video_2024-09-03_02-35-58.mp4
+
+[metadata/video_metadata.csv] delimiter ',' at both revisions
+  column change:
+    removed: ['videos']
+    added:   ['file_name']
+  diff --git a/metadata/video_metadata.csv b/metadata/video_metadata.csv
+  index dd91456..93c4b5f 100644
+  --- a/metadata/video_metadata.csv
+  +++ b/metadata/video_metadata.csv
+  @@ -1,4 +1,4 @@
+  -user,duration,extension,num_frames,videos
+  +user,duration,extension,num_frames,file_name
+   Borillion,254.38832222222223,.mp4,7621,originals/videos/Borillion/ipcam-record.2025-01-17_01-09-27.82.mp4
+   Borillion,255.77446666666668,.mp4,7634,originals/videos/Borillion/ipcam-record.2025-01-17_01-00-55.80.mp4
+   Borillion,255.26605555555557,.mp4,7640,originals/videos/Borillion/ipcam-record.2025-01-16_23-48-33.63.mp4
+
+not analyzed:
+  README.md   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

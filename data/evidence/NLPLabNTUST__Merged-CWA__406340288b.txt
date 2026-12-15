@@ -1,0 +1,13 @@
+dataset:    NLPLabNTUST/Merged-CWA
+commit:     406340288ba9836112f0724e083c568ab8f00c4e
+type:       merge
+message:    Upload merge_2015_2018.tar.gz with huggingface_hub
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:04Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# NLPLabNTUST/Merged-CWA @ 406340288b
+message: Upload merge_2015_2018.tar.gz with huggingface_hub 
+
+file changes:
+A	merge_2015_2018.tar.gz   [stored in Git LFS]

@@ -1,0 +1,18 @@
+dataset:    jedha0padavan/glassdoor-reviews-tokenized
+commit:     d1bc669852b3aa3c6c21542cd145c159e9acd95b
+type:       cleaning
+message:    Upload cleaned_reviews_for_nlp_analysis.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:45Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# jedha0padavan/glassdoor-reviews-tokenized @ d1bc669852
+message: Upload cleaned_reviews_for_nlp_analysis.csv 
+
+file changes:
+M	.gitattributes
+A	cleaned_reviews_for_nlp_analysis.csv   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

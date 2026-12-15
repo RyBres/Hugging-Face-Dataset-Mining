@@ -1,0 +1,13 @@
+dataset:    smksaha/apt-eval
+commit:     ee521e264a7ef8567f74e56e5d9c95d2bcb48859
+type:       merge
+message:    added the merged dataset
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:32Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# smksaha/apt-eval @ ee521e264a
+message: added the merged dataset 
+
+file changes:
+A	README.md

@@ -1,0 +1,18 @@
+dataset:    science-of-finetuning/diffing-stats-Meta-Llama-3.1-8B-L16-k222-lr1e-04-local-shuffling-Decoupled
+commit:     c428c130224ade6ba1abf55ccf820b41b30ea437
+type:       column/field add-remove
+message:    Added betas columns to df
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:39Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# science-of-finetuning/diffing-stats-Meta-Llama-3.1-8B-L16-k222-lr1e-04-local-shuffling-Decoupled @ c428c13022
+message: Added betas columns to df 
+
+file changes:
+M	feature_df.csv   [stored in Git LFS]
+
+[feature_df.csv] delimiter ',' at both revisions
+  no column-set change (values may still differ)
+  payload size 42,507,791 -> 42,643,975 bytes (+136,184): the data did change
+  first 20 lines identical at both revisions; whatever changed is further into the file than this sample reaches

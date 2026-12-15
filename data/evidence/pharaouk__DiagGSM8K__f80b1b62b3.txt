@@ -1,0 +1,15 @@
+dataset:    pharaouk/DiagGSM8K
+commit:     f80b1b62b3cf46de978fda5f159ef953c0d5e661
+type:       deduplication
+message:    Duplicate from Randolphzeng/DiagGSM8K
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:02Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# pharaouk/DiagGSM8K @ f80b1b62b3
+message: Duplicate from Randolphzeng/DiagGSM8K 
+
+file changes:
+A	.gitattributes
+A	README.md
+A	test.csv

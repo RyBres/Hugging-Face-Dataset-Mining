@@ -1,0 +1,18 @@
+dataset:    visualcomments/human-agent-conversations
+commit:     2a82b9753f3e5d2465581eccfd8de1eda94b7dd2
+type:       merge
+message:    Upload merged_dataframe.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:10Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# visualcomments/human-agent-conversations @ 2a82b9753f
+message: Upload merged_dataframe.csv 
+
+file changes:
+M	.gitattributes
+A	merged_dataframe.csv   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

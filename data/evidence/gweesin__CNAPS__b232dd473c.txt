@@ -1,0 +1,18 @@
+dataset:    gweesin/CNAPS
+commit:     b232dd473cf3f509cc2720439c6e3b5c732c650d
+type:       rename/split-standardization
+message:    fix: fix LName contains split char
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:26Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# gweesin/CNAPS @ b232dd473c
+message: fix: fix LName contains split char 
+
+file changes:
+M	cnaps.csv   [stored in Git LFS]
+
+[cnaps.csv] delimiter ',' at both revisions
+  no column-set change (values may still differ)
+  payload size 19,829,912 -> 19,829,914 bytes (+2): the data did change
+  first 20 lines identical at both revisions; whatever changed is further into the file than this sample reaches

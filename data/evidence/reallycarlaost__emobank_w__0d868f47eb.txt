@@ -1,0 +1,13 @@
+dataset:    reallycarlaost/emobank_w
+commit:     0d868f47ebc65dd7b446363d88ba01feea7c91a0
+type:       normalize/standardize/encode
+message:    Upload emobank-writer-normalized-test.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:46:49Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# reallycarlaost/emobank_w @ 0d868f47eb
+message: Upload emobank-writer-normalized-test.csv 
+
+file changes:
+A	emobank-writer-normalized-test.csv

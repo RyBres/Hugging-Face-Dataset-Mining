@@ -1,0 +1,18 @@
+dataset:    AI-Growth-Lab/patents_claims_1.5m_traim_test
+commit:     e0fb5e0423988f248e1938d752170f97a6714b4f
+type:       deduplication
+message:    Upload df_claim_test_1M_pre_duplicates_removed_663.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:46:50Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# AI-Growth-Lab/patents_claims_1.5m_traim_test @ e0fb5e0423
+message: Upload df_claim_test_1M_pre_duplicates_removed_663.csv 
+
+file changes:
+M	.gitattributes
+A	df_claim_test_1M_pre_duplicates_removed_663.csv   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

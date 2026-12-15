@@ -1,0 +1,17 @@
+dataset:    shaily99/eecc
+commit:     590a959acac186bee6f3eac7127cb59d71f77dc3
+type:       rename/split-standardization
+message:    yaml split try
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:10Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# shaily99/eecc @ 590a959aca
+message: yaml split try 
+
+file changes:
+M	README.md
+
+not analyzed:
+  README.md   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

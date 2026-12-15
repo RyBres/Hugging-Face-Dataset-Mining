@@ -1,0 +1,18 @@
+dataset:    thia-co/Core-Model-SFT-Adv-Reasoning
+commit:     68f1bb79bdba92aececff19f7e6c488b50f625ce
+type:       normalize/standardize/encode
+message:    Upload normalized_dataset.jsonl
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:50Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# thia-co/Core-Model-SFT-Adv-Reasoning @ 68f1bb79bd
+message: Upload normalized_dataset.jsonl 
+
+file changes:
+M	.gitattributes
+A	normalized_dataset.jsonl   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

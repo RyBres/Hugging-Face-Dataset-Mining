@@ -1,0 +1,13 @@
+dataset:    hanR07/safe_packets
+commit:     2317c075641267be0b4dd16d9cd93aa3e2336249
+type:       normalize/standardize/encode
+message:    Delete packet_normal_2.csv (#9)
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:21Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# hanR07/safe_packets @ 2317c07564
+message: Delete packet_normal_2.csv (#9) 
+
+file changes:
+D	packet_normal_2.csv   [stored in Git LFS]

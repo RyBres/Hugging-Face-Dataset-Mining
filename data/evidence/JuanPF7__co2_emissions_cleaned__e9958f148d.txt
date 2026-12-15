@@ -1,0 +1,13 @@
+dataset:    JuanPF7/co2_emissions_cleaned
+commit:     e9958f148d044624f11104b20c0fe000c6cf9ad1
+type:       cleaning
+message:    Upload cleaned_co2_dataset.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:16Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# JuanPF7/co2_emissions_cleaned @ e9958f148d
+message: Upload cleaned_co2_dataset.csv 
+
+file changes:
+A	cleaned_co2_dataset.csv

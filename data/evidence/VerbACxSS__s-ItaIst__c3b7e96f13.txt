@@ -1,0 +1,89 @@
+dataset:    VerbACxSS/s-ItaIst
+commit:     c3b7e96f13aa7493f7b3929a45a41d112563ee86
+type:       cleaning
+message:    cleaning repo
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:13Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# VerbACxSS/s-ItaIst @ c3b7e96f13
+message: cleaning repo 
+
+file changes:
+A	corpus.xlsx   [stored in Git LFS]
+D	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/gpt3_5.csv   [stored in Git LFS]
+D	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/gpt3_5.md
+D	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/gpt4.csv   [stored in Git LFS]
+D	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/gpt4.md
+D	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/human1.csv   [stored in Git LFS]
+M	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/human1.md
+D	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/human2.csv   [stored in Git LFS]
+M	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/human2.md
+R099	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/extracted_text.md	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/original.md
+R100	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/original_document.pdf	documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/original.pdf   [stored in Git LFS]
+D	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/gpt3_5.csv   [stored in Git LFS]
+D	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/gpt3_5.md
+D	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/gpt4.csv   [stored in Git LFS]
+D	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/gpt4.md
+D	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/human1.csv   [stored in Git LFS]
+D	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/human2.csv   [stored in Git LFS]
+R099	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/extracted_text.md	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/original.md
+R100	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/original_document.pdf	documents/2019-07-18_Comune di Rovigo (RO)_aae5c6f0c213946d265cb98c08106c0b/original.pdf   [stored in Git LFS]
+D	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/gpt3_5.csv   [stored in Git LFS]
+D	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/gpt3_5.md
+D	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/gpt4.csv   [stored in Git LFS]
+D	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/gpt4.md
+D	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/human1.csv   [stored in Git LFS]
+D	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/human2.csv   [stored in Git LFS]
+R100	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/extracted_text.md	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/original.md
+R100	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/original_document.pdf	documents/2020-06-23_Comune di Benevento (BN)_2f4c39c9fb796e5066ac28770c5724d6/original.pdf   [stored in Git LFS]
+D	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/gpt3_5.csv   [stored in Git LFS]
+D	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/gpt3_5.md
+D	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/gpt4.csv   [stored in Git LFS]
+D	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/gpt4.md
+D	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/human1.csv   [stored in Git LFS]
+D	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/human2.csv   [stored in Git LFS]
+R099	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/extracted_text.md	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/original.md
+R100	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/original_document.pdf	documents/2020-12-01_Comune di Viterbo (VT)_396505aaf67c46b9ec1a6818d8fb9af6/original.pdf   [stored in Git LFS]
+D	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/gpt3_5.csv   [stored in Git LFS]
+D	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/gpt3_5.md
+D	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/gpt4.csv   [stored in Git LFS]
+D	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/gpt4.md
+D	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/human1.csv   [stored in Git LFS]
+D	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/human2.csv   [stored in Git LFS]
+R096	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/extracted_text.md	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/original.md
+R100	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/original_document.pdf	documents/2021-05-17_Comune di Firenze (FI)_70da2ae575436d19518deae1ff2125b0/original.pdf   [stored in Git LFS]
+D	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/gpt3_5.csv   [stored in Git LFS]
+D	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/gpt3_5.md
+D	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/gpt4.csv   [stored in Git LFS]
+D	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/gpt4.md
+D	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/human1.csv   [stored in Git LFS]
+D	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/human2.csv   [stored in Git LFS]
+R100	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/extracted_text.md	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/original.md
+R100	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/original_document.pdf	documents/2022-08-02_Regione Lombardia_3e0abd25f3bcf417e9e0a8b74e158ef5/original.pdf   [stored in Git LFS]
+D	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/gpt3_5.csv   [stored in Git LFS]
+D	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/gpt3_5.md
+D	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/gpt4.csv   [stored in Git LFS]
+D	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/gpt4.md
+D	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/human1.csv   [stored in Git LFS]
+D	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/human2.csv   [stored in Git LFS]
+R099	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/extracted_text.md	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/original.md
+R100	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/original_document.pdf	documents/2022-12-22_Provincia di Catanzaro (CZ)_07108e7d68b7e897ed6a800be9802105/original.pdf   [stored in Git LFS]
+D	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/extracted_text.md
+D	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/gpt3_5.csv   [stored in Git LFS]
+D	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/gpt3_5.md
+D	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/gpt4.csv   [stored in Git LFS]
+D	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/gpt4.md
+D	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/human1.csv   [stored in Git LFS]
+M	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/human1.md
+D	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/human2.csv   [stored in Git LFS]
+M	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/human2.md
+A	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/original.md
+R100	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/original_document.pdf	documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/original.pdf   [stored in Git LFS]
+
+not analyzed:
+  documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/human1.md   [format this tool does not read, see #43]
+  documents/2017-06-23_SAPGR - Servizio Provveditorato e Centrale Unica di Committenza_6d52bcc84ee3fa9bfec74bb009537bd2/human2.md   [format this tool does not read, see #43]
+  documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/human1.md   [format this tool does not read, see #43]
+  documents/2022-12-30_Regione Basilicata_99bdc9fdd8097f067f77cb220074b1b5/human2.md   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

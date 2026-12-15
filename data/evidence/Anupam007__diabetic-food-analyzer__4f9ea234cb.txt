@@ -1,0 +1,13 @@
+dataset:    Anupam007/diabetic-food-analyzer
+commit:     4f9ea234cb88a2e6ce30449bf6980a476424a200
+type:       cleaning
+message:    Delete cleaned_data - cleaned_data.csv
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:27Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# Anupam007/diabetic-food-analyzer @ 4f9ea234cb
+message: Delete cleaned_data - cleaned_data.csv 
+
+file changes:
+D	cleaned_data - cleaned_data.csv

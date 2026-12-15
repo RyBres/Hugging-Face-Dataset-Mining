@@ -1,0 +1,18 @@
+dataset:    katarinayuan/ProtST-SubcellularLocalization
+commit:     a262887f1ec2b932f1c46a7967fd8bfe7e4c0e70
+type:       rename/split-standardization
+message:    train split
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:46:55Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# katarinayuan/ProtST-SubcellularLocalization @ a262887f1e
+message: train split 
+
+file changes:
+M	.gitattributes
+A	subcellular_localization_train.csv   [stored in Git LFS]
+
+not analyzed:
+  .gitattributes   [format this tool does not read, see #43]
+  Nothing above says whether the contents of these changed.

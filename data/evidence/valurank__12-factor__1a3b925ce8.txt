@@ -1,0 +1,13 @@
+dataset:    valurank/12-factor
+commit:     1a3b925ce86cad7290111b72f36ff0d6889db6da
+type:       normalize/standardize/encode
+message:    12-factor based scoring of 100 articles, with an attempt to aggregate and normalize to a single score
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:46:49Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# valurank/12-factor @ 1a3b925ce8
+message: 12-factor based scoring of 100 articles, with an attempt to aggregate and normalize to a single score 
+
+file changes:
+A	12FactorScoringSet.csv

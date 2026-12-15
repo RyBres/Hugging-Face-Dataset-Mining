@@ -1,0 +1,14 @@
+dataset:    electricsheepafrica/Age-Standardized-Prevalence-Of-Tobacco-Use-Among-for-African-Countries
+commit:     c49666269fe908fb5f4994005e47acaa42ac9318
+type:       normalize/standardize/encode
+message:    Initial upload of Age-standardized prevalence of tobacco use data
+status:     archived
+hub:        reachable (HTTP 200)
+generated:  2026-08-01T03:47:54Z by analysis/archive_evidence.py, wrapping inspect_commit.py --download --show_rows
+============================================================
+# electricsheepafrica/Age-Standardized-Prevalence-Of-Tobacco-Use-Among-for-African-Countries @ c49666269f
+message: Initial upload of Age-standardized prevalence of tobacco use data 
+
+file changes:
+A	README.md
+A	age_standardized_prevalence_of_tobacco_use_among_persons_15_years_and_older.csv
