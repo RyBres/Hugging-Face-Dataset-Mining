@@ -8,6 +8,38 @@ pointers, establishing each revision's field separator, and the ranged reads fro
 the Hub that stand in for LFS payloads. `inspect_commit.py` is a command-line
 report over this module; a classifier calls it directly, so it gets each
 disposition as a value rather than as a line of text to parse.
+
+Using it from a classifier, over the gold set:
+
+    import csv
+    from collections import defaultdict
+    from commit_evidence import AnalysisFailed, analyze_commit
+
+    # Multi-label (#11): one row per refactoring, so a commit carries every
+    # row's label. Its evidence is the same whichever row asks, so analyze
+    # each commit once and keep all of its rows.
+    rows = defaultdict(list)
+    with open("tests/gold_set.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows[r["DatasetID"], r["CommitId"]].append(r)
+    for (ds, sha), labeled in sorted(rows.items()):
+        try:
+            a = analyze_commit(ds, sha, download=True)
+        except AnalysisFailed as e:
+            ...  # e.message is why this commit has no evidence; record it
+            continue
+        ops = [f.status for f in a.files]          # A, M, D, R100, ...
+        for f in a.files:
+            if f.outcome == "compared":
+                ...  # f.columns_added, f.columns_removed, f.delimiter_changed
+            elif f.outcome is not None:
+                ...  # never read; f.unread or f.skip_reason says why.
+                     # Not "unchanged" (#11).
+
+The result does not hold three things: the commit body (`message` is the
+subject line), the columns of an added file (only modified files are
+compared), and, without `download=True`, the columns of an LFS-tracked
+table (it comes back `unread`, kind `no_download`).
 """
 import csv, os, subprocess, sys, time, zlib
 
