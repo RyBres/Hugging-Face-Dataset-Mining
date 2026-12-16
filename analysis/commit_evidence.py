@@ -9,20 +9,18 @@ the Hub that stand in for LFS payloads. `inspect_commit.py` is a command-line
 report over this module; a classifier calls it directly, so it gets each
 disposition as a value rather than as a line of text to parse.
 
-Using it from a classifier, over the gold set:
+Using it over any CSV with `DatasetID` and `CommitId` columns, such as
+`tests/gold_set.csv`:
 
     import csv
-    from collections import defaultdict
     from commit_evidence import AnalysisFailed, analyze_commit
 
-    # Multi-label (#11): one row per refactoring, so a commit carries every
-    # row's label. Its evidence is the same whichever row asks, so analyze
-    # each commit once and keep all of its rows.
-    rows = defaultdict(list)
+    # Other columns, labels included, are not evidence. A label file lists a
+    # commit once per refactoring, so take each commit once, in input order.
     with open("tests/gold_set.csv", newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            rows[r["DatasetID"], r["CommitId"]].append(r)
-    for (ds, sha), labeled in sorted(rows.items()):
+        commits = dict.fromkeys((r["DatasetID"], r["CommitId"])
+                                for r in csv.DictReader(f))
+    for ds, sha in commits:
         try:
             a = analyze_commit(ds, sha, download=True)
         except AnalysisFailed as e:
