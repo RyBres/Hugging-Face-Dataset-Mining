@@ -11,6 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
 import inspect_commit as ic
+import commit_evidence as ce
 
 POINTER = "version https://git-lfs.github.com/spec/v1\noid sha256:{oid}\nsize {size}\n"
 PLAIN = "a,b,c\n1,2,3\n"
@@ -106,6 +107,10 @@ class LfsDownloadTest(unittest.TestCase):
         git(self.tmp, "config", "user.name", "t")
         self._clone = ic.clone
         ic.clone = lambda ds: self.tmp
+        # analyze_commit() clones through _clone, which raises rather than exits.
+        _clone = mock.patch.object(ce, "_clone", lambda ds, note: self.tmp)
+        _clone.start()
+        self.addCleanup(_clone.stop)
         # Retries back off with time.sleep; no test should wait on a real clock.
         sleep = mock.patch.object(ic.time, "sleep")
         sleep.start()

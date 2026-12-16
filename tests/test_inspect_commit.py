@@ -1,6 +1,7 @@
 import csv, gzip, io, os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
 import inspect_commit as ic
+import commit_evidence as ce
 
 
 def gzipped(data):
@@ -13,12 +14,13 @@ def gzipped(data):
 
 class TestLfsStatus(unittest.TestCase):
     def _patch_blob(self, blob):
-        self._orig = ic.show_blob
-        ic.show_blob = lambda *a: blob
+        # lfs_status reads blobs through the evidence module's own show_blob.
+        self._orig = ce.show_blob
+        ce.show_blob = lambda *a: blob
 
     def tearDown(self):
         if hasattr(self, "_orig"):
-            ic.show_blob = self._orig
+            ce.show_blob = self._orig
 
     def test_pointer_is_lfs(self):
         self._patch_blob(b"version https://git-lfs.github.com/spec/v1\noid sha256:abc\n")
