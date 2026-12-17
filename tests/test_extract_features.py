@@ -40,13 +40,17 @@ class ExtractFeaturesTest(unittest.TestCase):
         self.git("commit", "-q", "-m", msg)
         return self.git("rev-parse", "HEAD")
 
-    def extract_csv(self, rows):
+    def write_input(self, rows):
         source = self.root / "input.csv"
-        target = self.root / "output.csv"
         with source.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream)
             writer.writerow(["DatasetID", "CommitId", "label"])
             writer.writerows(rows)
+        return source
+
+    def extract_csv(self, rows):
+        source = self.write_input(rows)
+        target = self.root / "output.csv"
         self.extractor.run(source, target)
         with target.open(newline="", encoding="utf-8") as stream:
             return list(csv.DictReader(stream))
@@ -88,6 +92,54 @@ class ExtractFeaturesTest(unittest.TestCase):
         self.assertEqual((row.n_files, row.n_added, row.n_deleted), (2, 1, 1))
         self.assertEqual((row.n_modified, row.n_renamed, row.n_compared), (0, 0, 0))
         self.assertEqual(row.extensions, "csv;tsv")
+
+    def test_renamed_file(self):
+        self.commit({"old.csv": "a,b\n1,2\n"})
+        (self.repo / "old.csv").rename(self.repo / "new.csv")
+        sha = self.commit({}, "Rename data file")
+        row = self.extractor.extract("fake/ds", sha)
+        self.assertEqual((row.n_files, row.n_renamed), (1, 1))
+        self.assertEqual((row.n_added, row.n_deleted), (0, 0))
+        self.assertEqual((row.n_modified, row.n_compared), (0, 0))
+
+    def assert_interrupted_run(self, target):
+        self.commit({"data.csv": "a,b\n1,2\n"})
+        first = self.commit({"data.csv": "a,b\n3,4\n"})
+        second = self.commit({"data.csv": "a,b\n5,6\n"})
+        source = self.write_input([("fake/ds", first, "update"),
+                                   ("fake/ds", second, "update")])
+
+        def analyze(dataset, sha, download):
+            if sha == second:
+                raise RuntimeError("connection lost")
+            return ce.analyze_commit(dataset, sha, download)
+
+        before = set(self.root.iterdir())
+        with self.assertRaisesRegex(RuntimeError, "connection lost"):
+            FeatureExtractor(analyze).run(source, target)
+        self.assertEqual(set(self.root.iterdir()), before, "Unexpected output or temporary file")
+
+    def test_unexpected_failure_leaves_no_output(self):
+        target = self.root / "output.csv"
+        self.assert_interrupted_run(target)
+        self.assertFalse(target.exists())
+
+    def test_unexpected_failure_preserves_existing_output(self):
+        target = self.root / "output.csv"
+        original = b"DatasetID,CommitId\r\nprevious/ds,abc123\r\n"
+        target.write_bytes(original)
+        self.assert_interrupted_run(target)
+        self.assertEqual(target.read_bytes(), original)
+
+    def test_successful_run_replaces_existing_output(self):
+        target = self.root / "output.csv"
+        target.write_bytes(b"previous output\n")
+        self.commit({"data.csv": "a,b\n1,2\n"})
+        sha = self.commit({"data.csv": "a,b\n3,4\n"})
+        row, = self.extract_csv([("fake/ds", sha, "update")])
+        self.assertEqual((row["DatasetID"], row["CommitId"], row["analyzed"]),
+                         ("fake/ds", sha, "1"))
+        self.assertNotIn(b"previous output", target.read_bytes())
 
     def test_missing_commit_leaves_features_blank_and_continues(self):
         self.commit({"data.csv": "a,b\n1,2\n"})

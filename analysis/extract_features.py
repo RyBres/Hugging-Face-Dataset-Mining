@@ -2,6 +2,7 @@
 import argparse
 import csv
 import os
+import tempfile
 from collections import Counter
 from dataclasses import asdict, dataclass, fields
 from typing import Optional
@@ -86,11 +87,24 @@ class FeatureExtractor:
                 raise ValueError("Input CSV requires DatasetID and CommitId columns")
             commits = dict.fromkeys((r["DatasetID"], r["CommitId"]) for r in reader)
 
-        with open(output_path, "w", newline="", encoding="utf-8") as target:
-            writer = csv.DictWriter(target, fieldnames=[f.name for f in fields(CommitFeatures)])
-            writer.writeheader()
-            for dataset, sha in commits:
-                writer.writerow(asdict(self.extract(dataset, sha)))
+        # Publish only a complete CSV, keeping any previous output on failure.
+        temp_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", newline="", encoding="utf-8", delete=False,
+                dir=os.path.dirname(os.path.abspath(output_path)),
+            ) as target:
+                temp_path = target.name
+                writer = csv.DictWriter(target, fieldnames=[f.name for f in fields(CommitFeatures)])
+                writer.writeheader()
+                for dataset, sha in commits:
+                    writer.writerow(asdict(self.extract(dataset, sha)))
+
+            os.replace(temp_path, output_path)
+            temp_path = None
+        finally:
+            if temp_path is not None:
+                os.unlink(temp_path)
 
 
 def main():
