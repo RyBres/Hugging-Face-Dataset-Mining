@@ -1,5 +1,7 @@
 """Feature extraction over temporary Git repositories and labeled CSVs (#89)."""
 import csv
+import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -130,6 +132,19 @@ class ExtractFeaturesTest(unittest.TestCase):
         target.write_bytes(original)
         self.assert_interrupted_run(target)
         self.assertEqual(target.read_bytes(), original)
+
+    @unittest.skipUnless(os.name == "posix", "Requires POSIX file permissions")
+    def test_output_mode_follows_umask(self):
+        source = self.write_input([])
+        for mask, expected in [(0o022, 0o644), (0o027, 0o640), (0o077, 0o600)]:
+            with self.subTest(mask=oct(mask)):
+                target = self.root / f"features-{mask:o}.csv"
+                previous = os.umask(mask)
+                try:
+                    self.extractor.run(source, target)
+                finally:
+                    os.umask(previous)
+                self.assertEqual(stat.S_IMODE(target.stat().st_mode), expected)
 
     def test_successful_run_replaces_existing_output(self):
         target = self.root / "output.csv"
