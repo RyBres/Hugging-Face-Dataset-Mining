@@ -10,19 +10,20 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
-from train_classifier import COUNTS, main, predict_labels, prepare_training_data, train_classifier
+from train_classifier import (COUNTS, KEYWORDS, featurize, main, predict_labels,
+                              prepare_training_data, train_classifier)
 
 
 class TrainingDataTest(unittest.TestCase):
     def prepare(self, rows, labels):
         features = io.StringIO()
         writer = csv.DictWriter(features, fieldnames=[
-            "DatasetID", "CommitId", "analyzed", "message", *COUNTS
+            "DatasetID", "CommitId", "analyzed", "message", "extensions", *COUNTS
         ])
         writer.writeheader()
         for dataset, sha, values in rows:
-            writer.writerow({"DatasetID": dataset, "CommitId": sha,
-                             "analyzed": 1, "message": "update", **values})
+            writer.writerow({"DatasetID": dataset, "CommitId": sha, "analyzed": 1,
+                             "message": "update", "extensions": "csv", **values})
         features.seek(0)
         annotations = io.StringIO()
         writer = csv.writer(annotations)
@@ -38,7 +39,7 @@ class TrainingDataTest(unittest.TestCase):
             [("a", "001", "rename file"), ("b", "001", "not-a-refactoring")])
         self.assertEqual(features.index.tolist(), [("b", "001"), ("a", "001")])
         self.assertEqual(features["n_files"].tolist(), [3, 2])
-        self.assertTrue(all(name.startswith("n_") for name in features.columns))
+        self.assertEqual(features.columns.tolist(), [*COUNTS, *KEYWORDS, "ext_csv"])
         self.assertEqual(labels, [set(), {"rename file"}])
 
     def test_groups_multiple_labels_per_commit(self):
@@ -64,6 +65,31 @@ class TrainingDataTest(unittest.TestCase):
         for column in ("n_cols_added", "n_cols_removed", "n_delim_changed"):
             self.assertTrue(pd.isna(features.iloc[0][column]))
             self.assertEqual(features.iloc[1][column], 0)
+
+    def test_keywords_ignore_file_names(self):
+        messages = ["Clean up repo", "Upload clean_data_0.csv",
+                    "Remove duplicate rows from train.csv", "Upload merged_s.csv."]
+        features, _ = self.prepare(
+            [("a", str(i), {"message": m}) for i, m in enumerate(messages)],
+            [("a", str(i), "merge") for i in range(len(messages))])
+        self.assertEqual(features["kw_cleaning"].tolist(), [1, 0, 0, 0])
+        self.assertEqual(features["kw_deduplication"].tolist(), [0, 0, 1, 0])
+        self.assertEqual(features["kw_merge"].tolist(), [0, 0, 0, 0])
+
+    def test_one_indicator_per_training_extension(self):
+        features, _ = self.prepare(
+            [("a", "1", {"extensions": "csv;tsv"}), ("a", "2", {"extensions": "parquet"}),
+             ("a", "3", {"extensions": ""})],
+            [("a", "1", "merge"), ("a", "2", "merge"), ("a", "3", "merge")])
+        self.assertEqual(features.filter(like="ext_").to_dict("list"), {
+            "ext_csv": [1, 0, 0], "ext_parquet": [0, 1, 0], "ext_tsv": [1, 0, 0]})
+
+    def test_given_extensions_replace_those_found(self):
+        rows = pd.DataFrame([{"message": "", "extensions": "parquet;csv",
+                              **{name: "0" for name in COUNTS}}])
+        features = featurize(rows, ["csv", "json"])
+        self.assertEqual(features.filter(like="ext_").to_dict("list"),
+                         {"ext_csv": [1], "ext_json": [0]})
 
     def test_rejects_conflicting_labels(self):
         with self.assertRaisesRegex(ValueError, "Conflicting"):
@@ -125,11 +151,14 @@ class PredictionCsvTest(unittest.TestCase):
     def write_features(self, path, rows):
         with path.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream)
-            writer.writerow(["DatasetID", "CommitId", "analyzed", *reversed(COUNTS)])
-            for sha, analyzed, added in rows:
+            writer.writerow(["DatasetID", "CommitId", "analyzed", "message", "extensions",
+                             *reversed(COUNTS)])
+            for sha, analyzed, added, *text in rows:
+                message, extensions = text or ("update", "csv")
                 counts = {name: 0 if analyzed else "" for name in COUNTS}
                 counts["n_cols_added"] = added
-                writer.writerow(["ds", sha, analyzed, *reversed(counts.values())])
+                writer.writerow(["ds", sha, analyzed, message if analyzed else "",
+                                 extensions if analyzed else "", *reversed(counts.values())])
 
     def run_cli(self):
         main([str(p) for p in (self.training, self.labels, self.candidates, self.output)])
@@ -144,6 +173,24 @@ class PredictionCsvTest(unittest.TestCase):
             ["ds", "009", "1", "standardize"],
             ["ds", "003", "0", ""],
             ["ds", "006", "1", "not-a-refactoring"],
+        ])
+
+    def test_message_separates_types_with_identical_counts(self):
+        self.write_features(self.training, [
+            ("1", 1, 0, "Remove duplicate rows", "csv"),
+            ("2", 1, 0, "Standardize date format", "csv"),
+            ("3", 1, 0, "Upload data.csv", "csv")])
+        self.labels.write_text("DatasetID,CommitId,label\nds,1,deduplication\n"
+                               "ds,2,standardize\nds,3,not-a-refactoring\n",
+                               encoding="utf-8")
+        self.write_features(self.candidates, [
+            ("7", 1, 0, "Drop duplicates", "csv"),
+            ("8", 1, 0, "standardise encoding", "csv"),
+            ("9", 1, 0, "Upload dedup.json", "json")])
+        self.assertEqual(self.run_cli()[1:], [
+            ["ds", "7", "1", "deduplication"],
+            ["ds", "8", "1", "standardize"],
+            ["ds", "9", "1", "not-a-refactoring"],
         ])
 
     def test_no_analyzable_candidates(self):

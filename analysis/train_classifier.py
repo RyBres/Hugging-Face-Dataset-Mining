@@ -2,6 +2,7 @@
 import argparse
 import csv
 import os
+import re
 import tempfile
 import warnings
 from pathlib import Path
@@ -10,24 +11,33 @@ import pandas as pd
 from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.tree import DecisionTreeClassifier
 
-# Note that this only a baseline. Currently, the only features used are counts
-# (structural features). Commit message (lexical/embeddings) and distinct file 
-# extensions have not been incorporated (they should as a next step). Also note
-# that the textual features will add hundreds of features, so would easily cause
-# overfitting if only the gold-set is used.
-
 KEY = ["DatasetID", "CommitId"]
 COUNTS = [
     "n_files", "n_added", "n_modified", "n_deleted", "n_renamed", "n_lfs",
     "n_compared", "n_cols_added", "n_cols_removed", "n_delim_changed",
     "n_skipped", "n_unread", "n_parent_unread",
 ]
+# One indicator per tentative type of the candidate set, rather than a bag of
+# words, which would add hundreds of features for a training set as small as
+# the gold set.
+KEYWORDS = {
+    "kw_cleaning": r"clean",
+    "kw_column": r"\bcol(umn)?s?\b|\bfields?\b",
+    "kw_merge": r"merg|combin|concat",
+    "kw_normalize": r"normali[sz]|standardi[sz]|encod",
+    "kw_rename_split": r"renam|split",
+    "kw_deduplication": r"dedup|duplicat",
+    "kw_restructure": r"restructur|reorg|consolidat",
+}
+# A keyword inside a file name describes the file, not an action (#11).
+FILENAME = re.compile(r"\S+\.[A-Za-z][A-Za-z0-9]{0,4}(?=[\"')\].,:;!?]*(\s|$))")
 
 
 def read_features(path):
     """Use the same commit keys and numeric column order for both stages."""
     features = pd.read_csv(path, dtype=str, keep_default_na=False,
-                           usecols=KEY + ["analyzed"] + COUNTS).set_index(KEY)
+                           usecols=KEY + ["analyzed", "message", "extensions"] + COUNTS
+                           ).set_index(KEY)
     if not features.index.is_unique:
         raise ValueError("Expected one feature row per dataset and commit")
     if not features["analyzed"].isin(["0", "1"]).all():
@@ -35,10 +45,28 @@ def read_features(path):
     return features
 
 
+def featurize(features, extensions=None):
+    """Return the counts, a keyword indicator per type and an extension indicator per
+    extension, in that column order.
+
+    Extensions default to those in these rows. Missing deltas remain NaN.
+    """
+    counts = features[COUNTS].apply(pd.to_numeric)
+    text = features["message"].str.replace(FILENAME, " ", regex=True)
+    keywords = pd.DataFrame({name: text.str.contains(pattern, case=False, regex=True)
+                             for name, pattern in KEYWORDS.items()}, index=features.index)
+    found = features["extensions"].map(lambda value: set(value.split(";")) - {""})
+    if extensions is None:
+        extensions = sorted(set().union(*found))
+    present = pd.DataFrame({f"ext_{ext}": found.map(lambda exts, ext=ext: ext in exts)
+                            for ext in extensions}, index=features.index)
+    return pd.concat([counts, keywords.astype(int), present.astype(int)], axis=1)
+
+
 def prepare_training_data(features_path, labels_path):
     """Join by DatasetID and CommitId, grouping labels per analyzed commit.
 
-    Return a numeric DataFrame and a list of label sets in feature-file order.
+    Return the features of featurize() and a list of label sets in feature-file order.
     Commit keys are the index only. Missing deltas remain NaN, and a verified
     negative has an empty set. Unlabeled commits are excluded from training.
     """
@@ -53,7 +81,7 @@ def prepare_training_data(features_path, labels_path):
     failed = matched["analyzed"].eq("0")
     if failed.any():
         warnings.warn(f"Excluded {failed.sum()} labeled commits with failed analyses")
-    training = matched.loc[~failed, COUNTS]
+    training = matched.loc[~failed]
     if training.empty:
         raise ValueError("No analyzed commits matched the training labels")
 
@@ -62,7 +90,7 @@ def prepare_training_data(features_path, labels_path):
         if "not-a-refactoring" in types and len(types) > 1:
             raise ValueError(f"Conflicting refactoring labels for {key}")
         label_sets.append(types - {"not-a-refactoring"})
-    return training.apply(pd.to_numeric), label_sets
+    return featurize(training), label_sets
 
 
 def train_classifier(features, label_sets):
@@ -79,7 +107,11 @@ def train_classifier(features, label_sets):
 
 
 def predict_labels(model, encoder, features):
-    """Return one set of refactoring types per commit in input order."""
+    """Return one set of refactoring types per commit in input order.
+
+    The features must carry the training columns; they are selected by name.
+    """
+    features = features[model.feature_names_in_]
     predictions = model.predict(features.fillna(-1))
     # A tree trained on one label returns a vector, even for a 2D target.
     if predictions.ndim == 1:
@@ -91,10 +123,14 @@ def export_predictions(model, encoder, features_path, output_path):
     """Write one row per predicted type, retaining failed analyses in input order."""
     features = read_features(features_path)
     analyzed = features["analyzed"].eq("1")
-    counts = features.loc[analyzed, COUNTS].apply(pd.to_numeric)
+    # Indicate the training extensions only: one the model never saw cannot inform it.
+    extensions = [name.removeprefix("ext_") for name in model.feature_names_in_
+                  if name.startswith("ext_")]
+    candidates = featurize(features.loc[analyzed], extensions)
     predictions = {}
-    if not counts.empty:
-        predictions = dict(zip(counts.index, predict_labels(model, encoder, counts)))
+    if not candidates.empty:
+        predictions = dict(zip(candidates.index,
+                               predict_labels(model, encoder, candidates)))
 
     output = Path(output_path)
     with tempfile.TemporaryDirectory(dir=output.parent) as staging:
