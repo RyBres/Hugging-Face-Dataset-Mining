@@ -22,15 +22,24 @@ COUNTS = [
 # the gold set.
 KEYWORDS = {
     "kw_cleaning": r"clean",
-    "kw_column": r"\bcol(umn)?s?\b|\bfields?\b",
+    "kw_column": r"\bcol(?:umn)?s?\b|\bfields?\b",
     "kw_merge": r"merg|combin|concat",
-    "kw_normalize": r"normali[sz]|standardi[sz]|encod",
+    "kw_normalize": r"normal|reformat|standardi[sz]|encod",
     "kw_rename_split": r"renam|split",
     "kw_deduplication": r"dedup|duplicat",
-    "kw_restructure": r"restructur|reorg|consolidat",
+    "kw_restructure": r"restructur|reorg|consolidat|refactor",
 }
-# A keyword inside a file name describes the file, not an action (#11).
-FILENAME = re.compile(r"\S+\.[A-Za-z][A-Za-z0-9]{0,4}(?=[\"')\].,:;!?]*(\s|$))")
+# A keyword inside a file name describes the file, not an action (#11). Hub uploads
+# name copies "data (1).csv" and exports "export - data.csv", so a name may span
+# spaces; the part before " - " must look like a file name, so "Clean - data.csv"
+# keeps its keyword. A URL is no action either.
+_PART = r"[^\s()\[\]{},:;\"'<>]+"
+_COPY = r"(?:\s*\([^()\s,]*\))*"
+_EXT = r"\.(?=[A-Za-z0-9]*[A-Za-z])[A-Za-z0-9]{1,12}\b"
+FILENAME = re.compile(
+    r"https?://\S+"
+    rf"|(?:[^\s()\[\]{{}},:;\"'<>]*[_\d]{_PART}?{_COPY}(?:\s+-\s+{_PART}{_COPY})+"
+    rf"|{_PART}{_COPY}){_EXT}")
 
 
 def read_features(path):

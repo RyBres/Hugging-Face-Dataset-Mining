@@ -76,6 +76,26 @@ class TrainingDataTest(unittest.TestCase):
         self.assertEqual(features["kw_deduplication"].tolist(), [0, 0, 1, 0])
         self.assertEqual(features["kw_merge"].tolist(), [0, 0, 0, 0])
 
+    def test_file_names_may_span_spaces_and_long_extensions(self):
+        messages = ["Upload cleaned_data - cleaned_data (5).csv", "Upload merged_train.parquet",
+                    "Upload cleanpasswordlist(modified).csv", "Dedup:data.csv",
+                    "Merge(train.csv, test.csv)", "Clean - data.csv",
+                    "Merge 'main' of https://huggingface.co/datasets/a/merged"]
+        features, _ = self.prepare(
+            [("a", str(i), {"message": m}) for i, m in enumerate(messages)],
+            [("a", str(i), "merge") for i in range(len(messages))])
+        self.assertEqual(features["kw_cleaning"].tolist(), [0, 0, 0, 0, 0, 1, 0])
+        self.assertEqual(features["kw_merge"].tolist(), [0, 0, 0, 0, 1, 0, 1])
+        self.assertEqual(features["kw_deduplication"].tolist(), [0, 0, 0, 1, 0, 0, 0])
+
+    def test_keyword_stems_cover_variants(self):
+        messages = ["normal json", "Reformat repo", "Refactor metadata structure"]
+        features, _ = self.prepare(
+            [("a", str(i), {"message": m}) for i, m in enumerate(messages)],
+            [("a", str(i), "merge") for i in range(len(messages))])
+        self.assertEqual(features["kw_normalize"].tolist(), [1, 1, 0])
+        self.assertEqual(features["kw_restructure"].tolist(), [0, 0, 1])
+
     def test_one_indicator_per_training_extension(self):
         features, _ = self.prepare(
             [("a", "1", {"extensions": "csv;tsv"}), ("a", "2", {"extensions": "parquet"}),
@@ -115,6 +135,11 @@ class ClassifierTest(unittest.TestCase):
         model, encoder = train_classifier(self.features, self.labels)
         predictions = predict_labels(model, encoder, self.features.iloc[[2, 0, 1]])
         self.assertEqual(predictions, [self.labels[2], set(), self.labels[1]])
+
+    def test_selects_training_columns_by_name(self):
+        model, encoder = train_classifier(self.features, self.labels)
+        reordered = self.features[self.features.columns[::-1]]
+        self.assertEqual(predict_labels(model, encoder, reordered), self.labels)
 
     def test_predictions_are_reproducible(self):
         first = train_classifier(self.features, self.labels)
